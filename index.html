@@ -1,0 +1,306 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body,div,p,span,label,input,button{font-family:inherit}
+.wrap{padding:1rem 0;font-size:15px;color:var(--color-text-primary)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.toolbar-left{font-size:13px;font-weight:500;color:var(--color-text-secondary)}
+.toolbar-right{display:flex;gap:6px}
+.tbtn{display:flex;align-items:center;gap:5px;padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)}
+.tbtn:hover{background:var(--color-background-secondary)}
+.tbtn svg{width:13px;height:13px;flex-shrink:0}
+.tbtn-danger{border-color:#E24B4A;color:#A32D2D}
+.tbtn-danger:hover{background:#FCEBEB}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:.875rem}
+.ws-title-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.25rem}
+.ws-title{font-size:20px;font-weight:500}
+.obj-pill{font-size:11px;padding:3px 10px;border-radius:10px;background:#E6F1FB;color:#0C447C;font-weight:500;white-space:nowrap;margin-top:3px}
+.obj-row{display:flex;align-items:center;gap:8px;margin-bottom:1.1rem;padding:8px 12px;background:#E6F1FB;border-radius:var(--border-radius-md)}
+.obj-label{font-size:12px;font-weight:500;color:#0C447C;white-space:nowrap}
+.obj-text{font-size:13px;color:#185FA5}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ifield{display:flex;flex-direction:column;gap:4px}
+.ilabel{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em}
+.ifield input{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:7px 10px;font-size:14px;background:var(--color-background-secondary);color:var(--color-text-primary);width:100%}
+.ifield input:focus{outline:none;border-color:var(--color-border-primary)}
+.upload-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ubtn{font-size:12px;padding:5px 12px;cursor:pointer;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);white-space:nowrap}
+.fname{font-size:13px;color:var(--color-text-secondary)}
+.audio-row{display:flex;align-items:center;gap:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px}
+.pbtn{width:34px;height:34px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-text-primary)}
+.pbtn:hover{background:var(--color-background-tertiary)}
+.prog{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:var(--color-border-tertiary);border-radius:2px;cursor:pointer}
+.prog::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--color-text-primary)}
+.tlbl{font-size:12px;color:var(--color-text-secondary);min-width:34px;text-align:right}
+.audio-hint{font-size:12px;color:var(--color-text-secondary);margin-top:7px}
+.q-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:.75rem}
+.q-meta{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.q-text{font-weight:500;font-size:15px;margin-bottom:10px}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);margin-bottom:6px;cursor:pointer;font-size:14px;transition:background .1s;color:var(--color-text-primary)}
+.opt:hover{background:var(--color-background-secondary)}
+.opt.correct{background:#EAF3DE;border-color:#639922;color:#3B6D11}
+.opt.wrong{background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.opt.show-correct{background:#EAF3DE;border-color:#639922;color:#3B6D11}
+.opt input[type=radio]{accent-color:var(--color-text-primary)}
+.itag{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500}
+.itag-ok{background:#EAF3DE;color:#3B6D11}
+.itag-bad{background:#FCEBEB;color:#A32D2D}
+.itag-na{color:var(--color-text-tertiary);background:var(--color-background-secondary)}
+.grade-panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-top:.5rem;text-align:center}
+.g-name{font-size:13px;color:var(--color-text-secondary);margin-bottom:10px}
+.g-score{font-size:50px;font-weight:500;line-height:1}
+.g-pct{font-size:15px;color:var(--color-text-secondary);margin:5px 0 3px}
+.g-letter{font-size:26px;font-weight:500;margin-bottom:6px}
+.g-msg{font-size:14px;color:var(--color-text-secondary)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:1rem 0}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+.metric-val{font-size:20px;font-weight:500}
+.metric-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.retry-btn{margin-top:10px;padding:7px 20px;font-size:13px;cursor:pointer;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)}
+#file-in{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media print{
+  .toolbar,.upload-row,.audio-row,.audio-hint,.pbtn,.prog,.tbtn{display:none!important}
+  .card,.q-card{border:1px solid #ccc;break-inside:avoid}
+  .opt.correct{background:#d4edda!important;color:#155724!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .opt.wrong{background:#f8d7da!important;color:#721c24!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .opt.show-correct{background:#d4edda!important;color:#155724!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .obj-row{background:#d6eaf8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+<div class="wrap" id="main-wrap">
+  <h2 class="sr-only">English listening worksheet with instant grading, student header, PDF download, print and clear controls</h2>
+
+  <div class="toolbar">
+    <span class="toolbar-left">English listening worksheet</span>
+    <div class="toolbar-right">
+      <button class="tbtn tbtn-danger" onclick="clearAll()" title="Clear all answers and fields">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 9h8l1-9"/></svg>
+        Clear
+      </button>
+      <button class="tbtn" onclick="window.print()" title="Print worksheet">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="10" height="7" rx="1"/><path d="M5 6V2h6v4M5 12h6"/><circle cx="12" cy="9" r=".8" fill="currentColor" stroke="none"/></svg>
+        Print
+      </button>
+      <button class="tbtn" onclick="downloadPDF()" title="Download as PDF">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 1h6l3 3v10a1 1 0 01-1 1H4a1 1 0 01-1-1V2a1 1 0 011-1z"/><path d="M9 1v4h3M6 10h4M8 8v4"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ws-title-row">
+      <p class="ws-title">Listening skills worksheet</p>
+      <span class="obj-pill">English</span>
+    </div>
+    <div class="obj-row" style="margin-top:.75rem">
+      <span class="obj-label">Lesson objective:</span>
+      <span class="obj-text">Students will listen to the audio and complete the task.</span>
+    </div>
+    <div class="info-grid">
+      <div class="ifield">
+        <span class="ilabel">Student name</span>
+        <input type="text" id="f-name" placeholder="e.g. Sara Ahmed">
+      </div>
+      <div class="ifield">
+        <span class="ilabel">Class</span>
+        <input type="text" id="f-class" placeholder="e.g. Grade 6">
+      </div>
+      <div class="ifield">
+        <span class="ilabel">Section</span>
+        <input type="text" id="f-section" placeholder="e.g. Section B">
+      </div>
+      <div class="ifield">
+        <span class="ilabel">Date</span>
+        <input type="date" id="f-date">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="upload-row">
+      <label class="ubtn" for="file-in">Upload MP3</label>
+      <input type="file" id="file-in" accept="audio/*">
+      <span class="fname" id="file-name">No file selected — upload your audio above</span>
+    </div>
+    <div class="audio-row">
+      <button class="pbtn" id="pbtn">&#9654;</button>
+      <input class="prog" type="range" id="prog" min="0" max="100" value="0" step="0.1">
+      <span class="tlbl" id="tlbl">0:00</span>
+    </div>
+    <p class="audio-hint">Listen carefully before answering. You may replay as many times as needed.</p>
+  </div>
+
+  <div id="q-wrap"></div>
+  <div id="grade-wrap"></div>
+</div>
+
+<audio id="aud" style="display:none"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+const Qs=[
+  {q:"What time does the school day start?",opts:["7:30","8:00","8:30","9:00"],ans:1},
+  {q:"How many lessons do students have in the morning?",opts:["Two","Three","Four","Five"],ans:2},
+  {q:"What time is lunch?",opts:["12:00","12:15","12:30","1:00"],ans:2},
+  {q:"Which clubs are mentioned in the audio?",opts:["Swimming, art and music","Football, art and music","Football, drama and science","Basketball, art and chess"],ans:1},
+  {q:"When do students join clubs?",opts:["Before school","During lunch","After school","On weekends"],ans:2}
+];
+
+let graded=false;
+
+function fmt(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s}
+
+function grade(qi,val){
+  if(graded)return;
+  const q=Qs[qi];
+  q.selected=val;
+  q.opts.forEach((_,j)=>{
+    const el=document.getElementById('opt-'+qi+'-'+j);
+    el.classList.remove('correct','wrong','show-correct');
+  });
+  const tag=document.getElementById('tag-'+qi);
+  if(val===q.ans){
+    document.getElementById('opt-'+qi+'-'+val).classList.add('correct');
+    tag.textContent='Correct';tag.className='itag itag-ok';
+  } else {
+    document.getElementById('opt-'+qi+'-'+val).classList.add('wrong');
+    document.getElementById('opt-'+qi+'-'+q.ans).classList.add('show-correct');
+    tag.textContent='Incorrect';tag.className='itag itag-bad';
+  }
+  document.querySelectorAll('input[name="q'+qi+'"]').forEach(r=>r.disabled=true);
+  checkComplete();
+}
+
+function checkComplete(){
+  let answered=0,correct=0;
+  Qs.forEach(q=>{if(q.selected!==undefined){answered++;if(q.selected===q.ans)correct++;}});
+  if(answered===Qs.length)showFinal(correct);
+}
+
+function showFinal(score){
+  graded=true;
+  const pct=Math.round(score/Qs.length*100);
+  let letter='',color='',msg='';
+  if(pct>=90){letter='A';color='#3B6D11';msg='Outstanding! Excellent listening skills.';}
+  else if(pct>=80){letter='B';color='#3B6D11';msg='Great job! Very good performance.';}
+  else if(pct>=70){letter='C';color='#BA7517';msg='Good effort! Keep practising.';}
+  else if(pct>=60){letter='D';color='#993C1D';msg='Review your answers carefully.';}
+  else{letter='F';color='#A32D2D';msg='Needs improvement. Try again!';}
+
+  const name=document.getElementById('f-name').value||'Student';
+  const cls=document.getElementById('f-class').value||'—';
+  const sec=document.getElementById('f-section').value||'—';
+  const date=document.getElementById('f-date').value||'—';
+
+  document.getElementById('grade-wrap').innerHTML=`
+    <div class="grade-panel">
+      <p class="g-name">${name} &nbsp;|&nbsp; ${cls} &nbsp;|&nbsp; Section: ${sec} &nbsp;|&nbsp; ${date}</p>
+      <div class="g-score" style="color:${color}">${score}/${Qs.length}</div>
+      <div class="g-pct">${pct}%</div>
+      <div class="g-letter" style="color:${color}">Grade ${letter}</div>
+      <div class="g-msg">${msg}</div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-val" style="color:#3B6D11">${score}</div><div class="metric-lbl">Correct</div></div>
+        <div class="metric"><div class="metric-val" style="color:#A32D2D">${Qs.length-score}</div><div class="metric-lbl">Incorrect</div></div>
+        <div class="metric"><div class="metric-val">${pct}%</div><div class="metric-lbl">Score</div></div>
+      </div>
+      <button class="retry-btn" onclick="retryAll()">Try again</button>
+    </div>`;
+}
+
+function retryAll(){
+  graded=false;
+  Qs.forEach(q=>delete q.selected);
+  document.getElementById('grade-wrap').innerHTML='';
+  renderQs();
+}
+
+function clearAll(){
+  graded=false;
+  Qs.forEach(q=>delete q.selected);
+  ['f-name','f-class','f-section'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-date').valueAsDate=new Date();
+  document.getElementById('grade-wrap').innerHTML='';
+  const aud=document.getElementById('aud');
+  aud.pause();aud.currentTime=0;
+  document.getElementById('pbtn').innerHTML='&#9654;';
+  document.getElementById('prog').value=0;
+  document.getElementById('tlbl').textContent='0:00';
+  renderQs();
+}
+
+function renderQs(){
+  document.getElementById('q-wrap').innerHTML=Qs.map((q,i)=>`
+    <div class="q-card" id="q-${i}">
+      <div class="q-meta">
+        <span>Question ${i+1} of ${Qs.length}</span>
+        <span class="itag itag-na" id="tag-${i}">Not answered</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${q.opts.map((o,j)=>`
+        <label class="opt" id="opt-${i}-${j}" onclick="grade(${i},${j})">
+          <input type="radio" name="q${i}" value="${j}"> ${o}
+        </label>`).join('')}
+    </div>`).join('');
+}
+
+function downloadPDF(){
+  const el=document.getElementById('main-wrap');
+  const toolbar=document.querySelector('.toolbar');
+  toolbar.style.display='none';
+  html2canvas(el,{scale:2,useCORS:true,backgroundColor:'#ffffff'}).then(canvas=>{
+    toolbar.style.display='';
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF('p','mm','a4');
+    const pw=pdf.internal.pageSize.getWidth();
+    const ph=pdf.internal.pageSize.getHeight();
+    const cw=canvas.width,ch=canvas.height;
+    const ratio=pw/cw;
+    const totalH=ch*ratio;
+    let yPos=0,page=0;
+    while(yPos<totalH){
+      if(page>0)pdf.addPage();
+      const srcY=Math.round(yPos/ratio);
+      const srcH=Math.min(Math.round(ph/ratio),ch-srcY);
+      const seg=document.createElement('canvas');
+      seg.width=cw;seg.height=srcH;
+      seg.getContext('2d').drawImage(canvas,0,srcY,cw,srcH,0,0,cw,srcH);
+      pdf.addImage(seg.toDataURL('image/png'),'PNG',0,0,pw,srcH*ratio);
+      yPos+=ph;page++;
+    }
+    const name=document.getElementById('f-name').value||'worksheet';
+    pdf.save(name.replace(/\s+/g,'_')+'_listening_worksheet.pdf');
+  });
+}
+
+renderQs();
+
+const aud=document.getElementById('aud');
+const pb=document.getElementById('pbtn');
+const pr=document.getElementById('prog');
+const tl=document.getElementById('tlbl');
+
+document.getElementById('file-in').onchange=function(e){
+  const f=e.target.files[0];if(!f)return;
+  aud.src=URL.createObjectURL(f);
+  document.getElementById('file-name').textContent=f.name;
+};
+pb.onclick=()=>{
+  if(!aud.src)return;
+  if(aud.paused){aud.play();pb.innerHTML='&#9646;&#9646;';}
+  else{aud.pause();pb.innerHTML='&#9654;';}
+};
+aud.ontimeupdate=()=>{
+  if(!aud.duration)return;
+  pr.value=(aud.currentTime/aud.duration)*100;
+  tl.textContent=fmt(aud.currentTime);
+};
+aud.onended=()=>pb.innerHTML='&#9654;';
+pr.oninput=()=>{if(aud.duration)aud.currentTime=(pr.value/100)*aud.duration;};
+document.getElementById('f-date').valueAsDate=new Date();
+</script>
